@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../design-tokens.css?v=20261123">
     <link rel="stylesheet" href="../css/base.css?v=20261124rg">
     <link rel="stylesheet" href="../css/favoritos.css?v=20261124fv">
-    <link rel="stylesheet" href="../css/config.css?v=20261124cc2">
+    <link rel="stylesheet" href="../css/config.css?v=20261130pu">
     <link rel="stylesheet" href="../css/escolha-chips.css?v=20261124ee">
 </head>
 <body class="favoritos-page">
@@ -105,24 +105,24 @@
                     </div>
                     </div>
 
-                    <div class="perfil-papel-card">
+                    <div class="perfil-papel-bloco">
                     <div class="escolha-campo perfil-papel-campo">
                         <span class="perfil-escolha-rotulo" id="perfil-papel-rotulo">Tipo de perfil *</span>
                         <div class="perfil-papel-opcoes" role="radiogroup" aria-labelledby="perfil-papel-rotulo">
                             <button type="button" class="perfil-papel-card" data-papel="Morador" aria-pressed="false">
                                 <span class="perfil-papel-nome">Morador</span>
-                                <span class="perfil-papel-desc">Busca anúncios, favorita e conversa com quem publica a vaga.</span>
+                                <span class="perfil-papel-desc">Procura vagas e conversa com locadores.</span>
                             </button>
                             <button type="button" class="perfil-papel-card" data-papel="Locador" aria-pressed="false">
                                 <span class="perfil-papel-nome">Locador</span>
-                                <span class="perfil-papel-desc">Publica e edita anúncios e responde interessados em Mensagens.</span>
+                                <span class="perfil-papel-desc">Publica anúncios e responde aos interessados.</span>
                             </button>
                         </div>
                         <select id="perfil-papel" name="papel" required class="escolha-select-sync" tabindex="-1" aria-hidden="true">
                             <option value="Morador">Morador</option>
                             <option value="Locador">Locador</option>
                         </select>
-                        <div id="perfil-papel-explica" class="perfil-papel-explica" role="status"></div>
+                        <p id="perfil-papel-nota" class="campo-ajuda perfil-papel-nota" role="status" hidden></p>
                     </div>
 
                     <label for="perfil-cpf" id="perfil-cpf-campo" hidden>CPF ou CNPJ *
@@ -165,6 +165,6 @@
     <script src="../js/face-check.js?v=20261130tx"></script>
     <script src="../js/classificacoes-br.js?v=20261124ee"></script>
     <script src="../js/universidades-sp.js?v=20261124cb"></script>
-    <script src="../js/perfil.js?v=20261124bz"></script>
+    <script src="../js/perfil.js?v=20261130pw"></script>
 </body>
 </html>

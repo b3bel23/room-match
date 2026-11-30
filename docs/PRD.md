@@ -1103,3 +1103,23 @@ privacidade e as dicas e mensagens dos campos de Cadastro, Perfil e Preferência
 **Telas:** `cadastro.html`, `perfil.html`, `preferencias.html`, `termos.html`, `detalhe.html`.
 
 **Pendências:** não há botão para o próprio usuário excluir a conta (`DELETE /me` existe na API).
+
+### Tipo de perfil simplificado (tela Perfil)
+
+**Status:** concluída (só front).
+
+**O que faz:** os cartões Morador e Locador mostram só uma descrição curta ("Procura vagas e
+conversa com locadores." / "Publica anúncios e responde aos interessados."). Saiu o quadro de
+explicação que ficava embaixo e, no celular, parecia repetir o cartão.
+
+**Regras e decisões**
+- Correção: o quadro que envolve o "Tipo de perfil" usava a mesma classe dos botões
+  (`perfil-papel-card`), e o clique em Locador era desfeito na hora. O quadro agora usa
+  `perfil-papel-bloco`.
+- Ao escolher um tipo diferente do salvo, aparece abaixo dos cartões a nota cinza "Ao trocar o
+  tipo de perfil, seus dados não são perdidos." Ao virar locador, o campo CPF ou CNPJ continua
+  aparecendo.
+- A regra do servidor (locador com anúncios não vira morador) não é antecipada na tela: o erro
+  "Remova seus anúncios antes de virar Morador." aparece ao salvar, só para quem tem anúncios.
+
+**Telas:** `perfil.html`, `perfil.js`, `config.css`.

@@ -83,31 +83,8 @@
     color: var(--color-text-subtle, #6b7c7a);
 }
 
-.perfil-papel-explica {
+.perfil-papel-nota {
     margin: 0;
-    padding: 12px 14px;
-    border-radius: 12px;
-    border: 1px solid color-mix(in srgb, var(--color-primary, #1f6f63) 22%, #e2e8eb);
-    background: color-mix(in srgb, var(--color-primary, #1f6f63) 6%, #fff);
-    font-size: 12.5px;
-    line-height: 1.45;
-    color: var(--color-text-primary, #142126);
-}
-
-.perfil-papel-explica p {
-    margin: 0 0 0.55em;
-}
-
-.perfil-papel-explica p:last-child {
-    margin-bottom: 0;
-}
-
-.perfil-papel-explica strong {
-    font-weight: 700;
-}
-
-.perfil-papel-explica .perfil-papel-aviso {
-    color: #8a4b12;
 }
 
 @media (max-width: 560px) {
@@ -951,24 +928,24 @@
 
 /* Colunas internas dos destinos e cartões de hábitos/perfil: no celular ficam empilhados. */
 .pref-destino-col,
-.perfil-papel-card {
+.perfil-papel-bloco {
     display: flex;
     flex-direction: column;
     gap: 10px;
     min-width: 0;
 }
 
-.perfil-papel-card {
+.perfil-papel-bloco {
     gap: 14px;
 }
 
-.perfil-papel-card > .perfil-papel-campo {
+.perfil-papel-bloco > .perfil-papel-campo {
     width: 100%;
     max-width: none;
     align-self: stretch;
 }
 
-.perfil-papel-card > label {
+.perfil-papel-bloco > label {
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -1009,7 +986,7 @@
     #pref-destino-bloco,
     #pref-form .pref-tags-card,
     .perfil-col,
-    .perfil-papel-card {
+    .perfil-papel-bloco {
         margin: 0;
         padding: 20px 22px;
         background: #fff;

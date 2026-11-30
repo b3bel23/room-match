@@ -181,7 +181,6 @@ if (typeof RoomMatchFaceCheck !== 'undefined' && inputFoto) {
 const selectPapel = document.getElementById('perfil-papel');
 const campoCpf = document.getElementById('perfil-cpf-campo');
 const inputCpf = document.getElementById('perfil-cpf');
-const explicaPapel = document.getElementById('perfil-papel-explica');
 const cardsPapel = [...document.querySelectorAll('.perfil-papel-card')];
 
 function papelSalvoNaConta() {
@@ -202,56 +201,17 @@ function atualizarCardsPapel() {
         card.setAttribute('aria-pressed', on ? 'true' : 'false');
         card.classList.toggle('ativo', on);
     });
-}
-
-/** Texto vivo: o que é cada papel + o que muda ao trocar (anúncios, favoritos, etc.). */
-function atualizarExplicacaoPapel() {
-    if (!explicaPapel || !selectPapel) return;
-    const atual = papelSalvoNaConta() || 'Morador';
-    const escolhido = selectPapel.value;
-    const trocando = atual && escolhido && atual !== escolhido;
-
-    const blocos = [];
-    if (escolhido === 'Morador') {
-        blocos.push(
-            '<p><strong>Morador</strong> explora o mural, define orçamento e hábitos, '
-            + 'favorita anúncios e conversa com locadores quando a afinidade e o preço permitem.</p>'
-        );
-    } else {
-        blocos.push(
-            '<p><strong>Locador</strong> publica e edita anúncios em Meus anúncios, acompanha interessados '
-            + 'em Mensagens e descreve as regras da casa nas Preferências.</p>'
-        );
-    }
-
-    if (!trocando) {
-        blocos.push(
-            '<p>O menu e as telas seguem o perfil ativo; você pode trocar depois, com as regras abaixo.</p>'
-        );
-    } else if (atual === 'Locador' && escolhido === 'Morador') {
-        blocos.push(
-            '<p class="perfil-papel-aviso"><strong>Ao virar Morador:</strong> remova ou exclua '
-            + '<strong>todos os anúncios ativos</strong> antes. O perfil de Locador e o CPF '
-            + 'ficam guardados e, sem anúncio, a troca só reativa o modo busca.</p>'
-            + '<p>Favoritos, conversas, orçamento e hábitos de Morador voltam como estavam.</p>'
-        );
-    } else if (atual === 'Morador' && escolhido === 'Locador') {
-        blocos.push(
-            '<p class="perfil-papel-aviso"><strong>Ao virar Locador:</strong> informe '
-            + '<strong>CPF ou CNPJ</strong> na primeira vez. Favoritos e conversas de Morador '
-            + '<strong>não são apagados</strong>: ficam guardados e voltam se você for Morador de novo.</p>'
-            + '<p>Orçamento e limiar saem do menu de Locador (os valores permanecem salvos). '
-            + 'Anúncios só existem depois que você publicar.</p>'
-        );
-    }
-
-    explicaPapel.innerHTML = blocos.join('');
+    const nota = document.getElementById('perfil-papel-nota');
+    if (!nota) return;
+    const salvo = papelSalvoNaConta();
+    const trocando = salvo && salvo !== escolhido;
+    nota.hidden = !trocando;
+    nota.textContent = trocando ? 'Ao trocar o tipo de perfil, seus dados não são perdidos.' : '';
 }
 
 function sincronizarUiPapel() {
     atualizarCardsPapel();
     atualizarCampoCpf();
-    atualizarExplicacaoPapel();
 }
 
 cardsPapel.forEach((card) => {
