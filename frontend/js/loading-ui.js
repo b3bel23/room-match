@@ -140,22 +140,54 @@
         }, espera);
     }
 
-    function mostrar(texto) {
+    // Esperas curtas não mostram a tela de carregamento: ela só aparece se a espera passar
+    // deste tempo (evita o "pisca" quando a resposta é rápida).
+    const ATRASO_MS = 450;
+    let atrasoTimer = null;
+
+    function cancelarAtraso() {
+        if (atrasoTimer) {
+            global.clearTimeout(atrasoTimer);
+            atrasoTimer = null;
+        }
+    }
+
+    function exibir() {
         const el = garantir();
-        definirTexto(texto);
-        const jaVisivel = contagem > 0 && !el.hidden;
-        contagem += 1;
         el.hidden = false;
         // Força reflow para o browser pintar antes de um await curto.
         void el.offsetWidth;
         document.documentElement.classList.add('rm-loading-ativa');
         document.body.classList.add('rm-loading-ativa');
-        iniciarProgresso({ reiniciar: !jaVisivel });
+        iniciarProgresso({ reiniciar: true });
+    }
+
+    function mostrar(texto, { imediato = false } = {}) {
+        const el = garantir();
+        definirTexto(texto);
+        contagem += 1;
+        if (!el.hidden) {
+            // Já visível (ou sumindo): continua de onde está.
+            iniciarProgresso({ reiniciar: false });
+            return;
+        }
+        if (imediato) {
+            cancelarAtraso();
+            exibir();
+            return;
+        }
+        if (!atrasoTimer) {
+            atrasoTimer = global.setTimeout(() => {
+                atrasoTimer = null;
+                if (contagem > 0) exibir();
+            }, ATRASO_MS);
+        }
     }
 
     function esconder() {
         contagem = Math.max(0, contagem - 1);
-        if (contagem > 0 || !camada) return;
+        if (contagem === 0) cancelarAtraso();
+        if (contagem > 0 || !camada || camada.hidden) return;
         completarESumir(() => {
             if (contagem > 0) return; // outro mostrar() entrou no meio
             camada.hidden = true;
@@ -166,7 +198,8 @@
 
     function forcarEsconder() {
         contagem = 0;
-        if (!camada) return;
+        cancelarAtraso();
+        if (!camada || camada.hidden) return;
         completarESumir(() => {
             if (contagem > 0) return;
             camada.hidden = true;

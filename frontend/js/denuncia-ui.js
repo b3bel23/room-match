@@ -112,9 +112,7 @@
                     }
                     return { resp, extra };
                 };
-                const { resp, extra } = typeof RoomMatchLoading !== 'undefined'
-                    ? await RoomMatchLoading.durante(run(), 'Enviando denúncia…')
-                    : await run();
+                const { resp, extra } = await run();
                 dlg.close();
                 window.alert((resp.mensagem || 'Denúncia registrada. Nossa equipe vai analisar.') + extra);
                 if (typeof opcoes.onEnviou === 'function') opcoes.onEnviou(resp);

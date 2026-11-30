@@ -749,18 +749,8 @@ async function iniciarHome() {
     atualizarSliderValor();
     atualizarSliderDesloc();
     mostrarStatsLogado();
-    const logado = typeof estaLogado === 'function' && estaLogado();
-    if (logado && typeof RoomMatchLoading !== 'undefined') {
-        RoomMatchLoading.mostrar('Carregando afinidade e mural…');
-    }
-    try {
-        // Locais (autocomplete) + mural + stats em paralelo.
-        await Promise.all([carregarLocaisCadastrados(), carregar(), carregarStats()]);
-    } finally {
-        if (logado && typeof RoomMatchLoading !== 'undefined') {
-            RoomMatchLoading.esconder();
-        }
-    }
+    // Locais (autocomplete) + mural + stats em paralelo; o mural mostra o esqueleto enquanto carrega.
+    await Promise.all([carregarLocaisCadastrados(), carregar(), carregarStats()]);
 }
 
 iniciarHome();

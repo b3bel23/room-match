@@ -201,11 +201,7 @@ async function carregar() {
         atualizarTotal();
     };
     try {
-        if (typeof RoomMatchLoading !== 'undefined') {
-            await RoomMatchLoading.durante(aplicar(), 'Carregando anúncio…');
-        } else {
-            await aplicar();
-        }
+        await aplicar();
     } catch (erro) {
         retorno.textContent = erro.message;
         retorno.hidden = false;

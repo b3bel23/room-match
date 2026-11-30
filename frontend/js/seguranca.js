@@ -37,7 +37,6 @@ form.addEventListener('submit', async (evento) => {
     const botao = form.querySelector('button[type="submit"]');
     if (typeof RoomMatchLoading !== 'undefined') {
         RoomMatchLoading.botaoEspera(botao, true, 'Salvando…');
-        RoomMatchLoading.mostrar('Atualizando senha…');
     }
     try {
         await RoomMatchApi.alterarSenha({

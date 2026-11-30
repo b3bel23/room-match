@@ -148,7 +148,7 @@ function criarSino() {
             };
             if (typeof RoomMatchLoading !== 'undefined') {
                 RoomMatchLoading.botaoEspera(btn, true, 'Marcando…');
-                await RoomMatchLoading.durante(run(), 'Marcando notificações como lidas…');
+                await run();
             } else {
                 if (btn) btn.disabled = true;
                 await run();
@@ -233,9 +233,9 @@ function desenharSino(caixa) {
             const marcar = () => RoomMatchApi.marcarNotificacoesLidas(ids)
                 .then(() => carregarNotificacoes())
                 .catch(() => {});
-            if ((link.getAttribute('href') || '#') === '#' && typeof RoomMatchLoading !== 'undefined') {
+            if ((link.getAttribute('href') || '#') === '#') {
                 ev.preventDefault();
-                RoomMatchLoading.durante(marcar(), 'Marcando como lida…');
+                marcar();
             } else {
                 marcar();
             }

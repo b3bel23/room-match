@@ -148,12 +148,7 @@ function validarDimensoes(dataUrl) {
 }
 
 async function carregar() {
-    const run = () => RoomMatchApi.meuPerfil().then(aplicarPerfilNaUi);
-    if (typeof RoomMatchLoading !== 'undefined') {
-        await RoomMatchLoading.durante(run(), 'Carregando perfil…');
-        return;
-    }
-    await run();
+    await RoomMatchApi.meuPerfil().then(aplicarPerfilNaUi);
 }
 
 if (typeof RoomMatchFaceCheck !== 'undefined' && inputFoto) {
@@ -254,7 +249,6 @@ form.addEventListener('submit', async (evento) => {
     const papelAnterior = (typeof usuarioAtual === 'function' ? usuarioAtual() : null)?.papel;
     if (typeof RoomMatchLoading !== 'undefined') {
         RoomMatchLoading.botaoEspera(btnSalvar, true, 'Salvando…');
-        RoomMatchLoading.mostrar('Salvando perfil…');
     } else if (btnSalvar) {
         btnSalvar.disabled = true;
     }

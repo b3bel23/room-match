@@ -8,21 +8,17 @@
 
     document.documentElement.classList.add('js-motion');
 
-    // Splash com logo: 1ª visita da aba OU após clique de navegação (“Entrar”, etc.).
+    // Logo animado só na 1ª abertura do site na aba; trocar de tela não mostra carregamento.
     let splashEntrada = false;
     try {
-        const aposNav = sessionStorage.getItem('rm-nav-logo') === '1';
-        if (aposNav) sessionStorage.removeItem('rm-nav-logo');
         const primeira = !sessionStorage.getItem('rm-splash-visto');
-        splashEntrada = !REDUZIDO && !!window.RoomMatchLoading && (primeira || aposNav);
+        splashEntrada = !REDUZIDO && !!window.RoomMatchLoading && primeira;
         if (primeira) sessionStorage.setItem('rm-splash-visto', '1');
     } catch (erro) {
-        splashEntrada = !REDUZIDO && !!window.RoomMatchLoading;
+        splashEntrada = false;
     }
     if (splashEntrada) {
-        window.RoomMatchLoading.mostrar(
-            /login\.html/i.test(window.location.pathname) ? 'Entrando…' : 'Abrindo…'
-        );
+        window.RoomMatchLoading.mostrar('Abrindo…', { imediato: true });
     }
 
     function entrar() {
@@ -141,17 +137,10 @@
         }
 
         evento.preventDefault();
-        // Overlay no <html> (não some com o fade do body).
-        try { sessionStorage.setItem('rm-nav-logo', '1'); } catch (erro) { /* ignore */ }
-        if (window.RoomMatchLoading) {
-            const rotulo = /login\.html/i.test(url.pathname) ? 'Entrando…' : 'Abrindo…';
-            window.RoomMatchLoading.mostrar(rotulo);
-        }
+        // Só o esmaecimento rápido da página antes de trocar (sem tela de carregamento).
         document.body.classList.add('pagina-saindo');
-        // Mantém o logo animado um pouco visível antes de trocar de página.
-        const espera = Math.max(SAIDA_MS, 700);
         window.setTimeout(() => {
             window.location.href = url.href;
-        }, espera);
+        }, SAIDA_MS);
     });
 }());

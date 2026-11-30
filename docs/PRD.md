@@ -1070,8 +1070,8 @@ em vez de tela “travada”.
   “Carregando afinidade e mural…” + shimmer em afinidade média / deslocamento / imóveis.
 - Mural (`home`) e listas (favoritos, meus anúncios, chat) usam skeleton ou inline enquanto
   buscam dados live.
-- Transição entre páginas (`page-motion.js`): fade de saída + overlay “Abrindo…”; ao voltar
-  pelo histórico (bfcache) a página reaparece e o overlay some.
+- Transição entre páginas (`page-motion.js`): só um fade de saída de 220 ms, sem overlay; ao
+  voltar pelo histórico (bfcache) a página reaparece.
 - Respeita `prefers-reduced-motion`.
 - Continua **sem mock** no fluxo do produto: o loading só cobre a espera real da API.
 
@@ -1123,3 +1123,25 @@ explicação que ficava embaixo e, no celular, parecia repetir o cartão.
   "Remova seus anúncios antes de virar Morador." aparece ao salvar, só para quem tem anúncios.
 
 **Telas:** `perfil.html`, `perfil.js`, `config.css`.
+
+### Carregamento enxuto entre telas
+
+**Status:** concluída (só front). **Diverge da regra anterior** de "Carregamento e transições
+fluidas" ("toda espera de API mostra overlay"): agora a tela cheia de carregamento fica só nas
+ações demoradas ou importantes.
+
+**O que faz:** trocar de tela deixa de mostrar "Abrindo…" e o logo. Antes, cada clique esperava
+0,7 s antes de sair e mais 1,8 s com o logo na tela nova (cerca de 2,5 s por troca).
+
+**Regras e decisões**
+- Logo animado (splash) só na 1ª abertura do site na aba (`rm-splash-visto`).
+- Overlay só aparece se a espera passar de 450 ms (`ATRASO_MS` em `loading-ui.js`);
+  `mostrar(texto, { imediato: true })` mostra na hora (usado pelo splash).
+- **Mantêm o overlay:** entrar, criar conta, publicar anúncio, salvar alterações do anúncio,
+  excluir anúncio, calcular ônibus e abrir conversa.
+- **Sem overlay:** abrir Explorar (fica o esqueleto dos cartões), Perfil, Preferências e Editar
+  anúncio; salvar perfil, preferências e senha, enviar denúncia e marcar notificações como lidas
+  (só o botão muda para "Salvando…", "Enviando…" ou "Marcando…").
+
+**Telas / arquivos:** `loading-ui.js`, `page-motion.js`, `home.js`, `perfil.js`, `preferencias.js`,
+`editar-anuncio.js`, `seguranca.js`, `denuncia-ui.js`, `sessao.js`.

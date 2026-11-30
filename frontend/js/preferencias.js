@@ -709,7 +709,6 @@ async function salvarPreferencias({ botao } = {}) {
     );
     if (typeof RoomMatchLoading !== 'undefined') {
         if (botao) RoomMatchLoading.botaoEspera(botao, true, 'Salvando…');
-        RoomMatchLoading.mostrar('Salvando preferências…');
     }
     try {
         const corpo = { tags };
@@ -795,10 +794,6 @@ async function carregar() {
         atualizarContadorTags();
         marcarComoSalvo();
     };
-    if (typeof RoomMatchLoading !== 'undefined') {
-        await RoomMatchLoading.durante(aplicar(), 'Carregando preferências…');
-        return;
-    }
     await aplicar();
 }
 
