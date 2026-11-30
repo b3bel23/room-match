@@ -263,7 +263,7 @@ function preencher(imovel) {
         } else {
             const match = imovel.match_percent ?? imovel.match ?? 0;
             afinidade.textContent = `${match}%`;
-            afinidade.title = `${match}% das suas tags marcadas batem com este anúncio (não marcar = neutro; tags extras do anúncio não baixam o %)`;
+            afinidade.title = `${match}% das tags que você marcou coincidem com este anúncio (itens não marcados não interferem, e tags extras do anúncio não reduzem o percentual)`;
             afinidade.setAttribute('aria-label', `${match}% de afinidade`);
             afinidade.hidden = false;
         }

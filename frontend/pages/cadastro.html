@@ -51,11 +51,11 @@
                             E-mail *
                             <span class="tip">
                                 <button type="button" class="tip-btn" aria-label="Ajuda sobre e-mail">?</button>
-                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Será seu login na plataforma.</span>
+                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Este e-mail será usado para entrar na plataforma.</span>
                             </span>
                         </label>
                         <input id="email" name="email" type="email" data-email-rm="1" placeholder="nome@dominio.com" autocomplete="email" required>
-                        <p id="email-status" class="face-check-status info">Use um e-mail real — será seu login.</p>
+                        <p id="email-status" class="face-check-status info">Informe um e-mail válido. Ele será o seu login.</p>
                     </div>
 
                     <div class="campo col-2">
@@ -63,23 +63,23 @@
                             Telefone de contato *
                             <span class="tip">
                                 <button type="button" class="tip-btn" aria-label="Ajuda sobre telefone">?</button>
-                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Usado para contato sobre visitas. Informe um celular brasileiro real com DDD (WhatsApp). Números fictícios como (99) 99999-9999 são rejeitados.</span>
+                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Informe um celular brasileiro válido, com DDD e, de preferência, com WhatsApp. Números fictícios, como (99) 99999-9999, não são aceitos.</span>
                             </span>
                         </label>
                         <input id="telefone" name="telefone" type="tel" data-tel-br="1" placeholder="(19) 9XXXX-XXXX" autocomplete="tel" required>
-                        <p id="telefone-status" class="face-check-status info">Use DDD brasileiro + número real (celular preferencial).</p>
+                        <p id="telefone-status" class="face-check-status info">Informe o DDD e o número, de preferência de celular.</p>
                     </div>
 
                     <div class="campo col-full" id="campo-cpf" hidden data-somente-locador="1">
                         <label class="label-com-tip" for="cpf-cnpj">
-                            CPF *
+                            CPF ou CNPJ *
                             <span class="tip">
                                 <button type="button" class="tip-btn" aria-label="Ajuda sobre CPF">?</button>
-                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Obrigatório para Locador. Use CPF (11 dígitos) ou CNPJ (14). Não aparece para outros usuários.</span>
+                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Obrigatório para locadores. Informe o CPF (11 dígitos) ou o CNPJ (14 dígitos). Esse dado não é exibido para outros usuários.</span>
                             </span>
                         </label>
                         <input id="cpf-cnpj" name="cpf_cnpj" type="text" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" maxlength="18" data-cpf-cnpj="1" aria-describedby="cpf-ajuda">
-                        <p id="cpf-ajuda" class="face-check-status info">Obrigatório para anunciar. Só números; a máscara é automática.</p>
+                        <p id="cpf-ajuda" class="face-check-status info">Obrigatório para anunciar. Digite apenas os números; a formatação é automática.</p>
                     </div>
 
                     <fieldset class="genero col-full">
@@ -87,7 +87,7 @@
                             Gênero *
                             <span class="tip">
                                 <button type="button" class="tip-btn" aria-label="Ajuda sobre gênero">?</button>
-                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Cisgênero: identidade alinhada ao sexo atribuído no nascimento. Transgênero: identidade diferente desse sexo. Não-binário: fora do binarismo homem/mulher. Use “Outro/Não informar” se preferir não declarar.</span>
+                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Cisgênero: identidade de gênero igual ao sexo atribuído no nascimento. Transgênero: identidade de gênero diferente desse sexo. Não binário: identidade que não se limita a homem ou mulher. Escolha “Outro/Não informar” se preferir não declarar.</span>
                             </span>
                         </legend>
                         <div class="pilulas">
@@ -110,7 +110,7 @@
                             Cidade atual *
                             <span class="tip">
                                 <button type="button" class="tip-btn" aria-label="Ajuda sobre cidade atual">?</button>
-                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Obrigatório. Digite para pesquisar ou abra a lista da região de Campinas. Se a cidade não aparecer, digite o nome (até 100 caracteres).</span>
+                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Obrigatório. Digite para pesquisar ou abra a lista de cidades da região de Campinas. Se a sua cidade não aparecer, digite o nome dela (até 100 caracteres).</span>
                             </span>
                         </label>
                         <div id="cidade-atual-busca" class="cidade-busca" aria-label="Busca de cidade"></div>
@@ -122,7 +122,7 @@
                             Ocupação *
                             <span class="tip">
                                 <button type="button" class="tip-btn" aria-label="Ajuda sobre ocupação">?</button>
-                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Obrigatório. O que você faz no dia a dia (estudante, profissional, vendas…). CLT, estágio ou “sem vínculo” ficam em Situação de emprego.</span>
+                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Obrigatório. Informe a sua atividade principal, como estudante, profissional da saúde ou vendas. O tipo de vínculo (CLT, estágio etc.) é informado em “Situação de emprego”.</span>
                             </span>
                         </span>
                         <div id="ocupacao-escolha" class="escolha-chips" role="radiogroup" aria-labelledby="ocupacao-rotulo" aria-required="true"></div>
@@ -133,7 +133,7 @@
                             Situação de emprego
                             <span class="tip">
                                 <button type="button" class="tip-btn" aria-label="Ajuda sobre situação de emprego">?</button>
-                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Opcional. Tipo de vínculo: CLT, estágio, autônomo, bolsa, desempregado ou sem vínculo (só estudo). Não confunde com a área em Ocupação.</span>
+                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Opcional. Informe o tipo de vínculo: CLT, estágio, autônomo, bolsa, desempregado ou sem vínculo (apenas estudando). A área de atuação é informada em “Ocupação”.</span>
                             </span>
                         </span>
                         <div id="emprego-escolha" class="escolha-chips" role="radiogroup" aria-labelledby="emprego-rotulo"></div>
@@ -145,7 +145,7 @@
                             Faculdade / Universidade
                             <span class="tip">
                                 <button type="button" class="tip-btn" aria-label="Ajuda sobre faculdade">?</button>
-                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Opcional. Digite para buscar ou abra a lista. No topo da lista: Limpar seleção, Nenhuma e Outra em SP.</span>
+                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Opcional. Digite o nome para pesquisar ou abra a lista. Se você não estuda, escolha “Nenhuma”; se a sua instituição não aparecer, escolha “Outra faculdade / universidade em SP”.</span>
                             </span>
                         </span>
                         <div id="faculdade-busca" class="faculdade-busca" aria-labelledby="faculdade-rotulo"></div>
@@ -154,13 +154,13 @@
 
                     <div class="campo col-full">
                         <label class="label-com-tip" for="bio">
-                            Bio
+                            Sobre você
                             <span class="tip">
-                                <button type="button" class="tip-btn" aria-label="Ajuda sobre bio">?</button>
-                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Opcional. Texto curto sobre você, visível no perfil. Máximo 500 caracteres.</span>
+                                <button type="button" class="tip-btn" aria-label="Ajuda sobre o texto de apresentação">?</button>
+                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Opcional. Um texto curto de apresentação, exibido no seu perfil (até 500 caracteres).</span>
                             </span>
                         </label>
-                        <textarea id="bio" name="bio" rows="2" maxlength="500" placeholder="Opcional. Uma frase sobre você…" aria-describedby="bio-contador"></textarea>
+                        <textarea id="bio" name="bio" rows="2" maxlength="500" placeholder="Escreva uma frase sobre você…" aria-describedby="bio-contador"></textarea>
                         <p class="campo-ajuda" id="bio-contador"><span id="bio-contador-n">0</span>/500</p>
                     </div>
 
@@ -169,7 +169,7 @@
                             Foto de perfil *
                             <span class="tip">
                                 <button type="button" class="tip-btn" aria-label="Ajuda sobre foto de perfil">?</button>
-                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Obrigatória para conversar e anunciar. JPG ou PNG (até 5 MB). Selfie ou retrato seu basta — luz razoável, sem precisar ser profissional. Evite foto óbvia de grupo. Não envie documento na imagem.</span>
+                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Obrigatória para conversar e anunciar. Formatos JPG ou PNG, com até 5 MB. Envie uma selfie ou um retrato seu, com boa iluminação; não precisa ser uma foto profissional. Evite fotos em grupo e não envie fotos de documentos.</span>
                             </span>
                         </p>
                         <div class="foto-linha">
@@ -177,7 +177,7 @@
                             <div class="foto-info">
                                 <label for="foto" class="btn-foto">Adicionar foto</label>
                                 <input id="foto" class="visually-hidden" name="foto" type="file" accept="image/jpeg,image/png" data-face-perfil="1">
-                                <p id="foto-face-status" class="face-check-status info">Selfie ou retrato seu (uma pessoa). Luz razoável basta — não precisa ser foto profissional.</p>
+                                <p id="foto-face-status" class="face-check-status info">Envie uma foto em que apareça só você, com boa iluminação. Não precisa ser uma foto profissional.</p>
                             </div>
                         </div>
                     </div>
@@ -187,7 +187,7 @@
                             Senha *
                             <span class="tip">
                                 <button type="button" class="tip-btn" aria-label="Ajuda sobre senha">?</button>
-                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Mínimo 8 caracteres. Use o botão “Sugerir senha” para gerar uma senha forte automaticamente; quanto mais longa e variada, melhor.</span>
+                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Mínimo de 8 caracteres. Use o botão “Sugerir senha” para gerar uma senha forte automaticamente. Quanto mais longa e variada, mais segura ela é.</span>
                             </span>
                         </label>
                         <div class="senha-linha senha-linha--com-gerar">
@@ -228,7 +228,7 @@
                         <span id="etapa2-titulo">Preferências de convivência</span>
                         <span class="tip">
                             <button type="button" class="tip-btn" aria-label="Sobre preferências">?</button>
-                            <span id="etapa2-tip" class="tip-panel" role="tooltip" hidden aria-hidden="true">Hábitos, orçamento e limiar definem a afinidade e quando o chat é liberado.</span>
+                            <span id="etapa2-tip" class="tip-panel" role="tooltip" hidden aria-hidden="true">Os hábitos, o orçamento e o limiar de compatibilidade definem a afinidade e quando o chat é liberado.</span>
                         </span>
                     </h1>
                     <p id="etapa2-subtitulo" class="etapa-subtitulo">Defina orçamento, afinidade mínima e hábitos para encontrar anúncios compatíveis.</p>
@@ -240,7 +240,7 @@
                             <span id="tags-adesao-titulo">O que combina comigo</span>
                             <span class="tip">
                                 <button type="button" class="tip-btn" aria-label="Ajuda sobre hábitos desejados">?</button>
-                                <span id="tags-adesao-tip" class="tip-panel" role="tooltip" hidden aria-hidden="true">Hábitos que você busca: só o marcado entra na afinidade; desmarcado é neutro.</span>
+                                <span id="tags-adesao-tip" class="tip-panel" role="tooltip" hidden aria-hidden="true">Marque os hábitos que você procura em uma moradia. Só os itens marcados entram no cálculo da afinidade; os demais não interferem.</span>
                             </span>
                         </h2>
                         <span id="tags-contador">0 selecionadas</span>
@@ -256,7 +256,7 @@
                             <span id="tags-restricao-titulo">Meus limites</span>
                             <span class="tip">
                                 <button type="button" class="tip-btn" aria-label="Ajuda sobre limites">?</button>
-                                <span id="tags-restricao-tip" class="tip-panel" role="tooltip" hidden aria-hidden="true">O que você não aceita: se for inaceitável, marque aqui; deixar em branco é neutro, não significa rejeitar.</span>
+                                <span id="tags-restricao-tip" class="tip-panel" role="tooltip" hidden aria-hidden="true">Marque o que você não aceita em uma moradia. Deixar um item em branco não significa rejeitá-lo; ele apenas não interfere na afinidade.</span>
                             </span>
                         </h2>
                     </div>
@@ -268,7 +268,7 @@
                         Orçamento máximo mensal
                         <span class="tip">
                             <button type="button" class="tip-btn" aria-label="Ajuda sobre orçamento">?</button>
-                            <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Total mensal que você topa pagar (aluguel, condomínio, IPTU e contas). O chat só libera se o anúncio couber nesse valor.</span>
+                            <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Valor mensal total que você está disposto a pagar (aluguel, condomínio, IPTU e contas). O chat só é liberado para anúncios dentro desse valor.</span>
                         </span>
                     </label>
                     <span class="valor-digitado">R$ <input id="orcamento-valor" type="text" inputmode="decimal" placeholder="1.200,00" autocomplete="off" aria-label="Orçamento máximo mensal em reais (ex.: 1.200,00 = mil e duzentos)" title="Use ponto para milhar e vírgula para centavos: 1.200,00 · 10.000,00"></span>
@@ -282,7 +282,7 @@
                         Limiar mínimo de compatibilidade
                         <span class="tip">
                             <button type="button" class="tip-btn" aria-label="Ajuda sobre limiar">?</button>
-                            <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Percentual mínimo para liberar o chat. A afinidade mede o que você marcou frente ao anúncio; o que ficar desmarcado é neutro.</span>
+                            <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Percentual mínimo de afinidade para liberar o chat. A afinidade compara o que você marcou com o anúncio; os itens não marcados não interferem.</span>
                         </span>
                     </label>
                     <span class="valor-digitado valor-curto"><input id="limiar-valor" type="number" min="0" max="100" step="1" inputmode="numeric" aria-label="Limiar mínimo de compatibilidade em porcentagem"> %</span>
@@ -295,7 +295,7 @@
                         Raio de busca (km)
                         <span class="tip">
                             <button type="button" class="tip-btn" aria-label="Ajuda sobre raio">?</button>
-                            <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Opcional. Distância máxima em quilômetros que você topa considerar nos anúncios.</span>
+                            <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Opcional. Distância máxima, em quilômetros, dos anúncios que você deseja ver.</span>
                         </span>
                     </label>
                     <input id="raio-busca" name="raio_busca_km" type="number" min="0" max="200" step="1" inputmode="decimal" placeholder="Ex.: 15">
@@ -318,7 +318,7 @@
                         Termos e privacidade
                         <span class="tip">
                             <button type="button" class="tip-btn" aria-label="Sobre o aceite">?</button>
-                            <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Leia e aceite para concluir. O tratamento de dados segue a Lei Geral de Proteção de Dados (consentimento e execução do serviço).</span>
+                            <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Leia e aceite os termos para concluir o cadastro. O tratamento de dados segue a Lei Geral de Proteção de Dados (LGPD).</span>
                         </span>
                     </h1>
                 </div>
@@ -327,32 +327,37 @@
                     <h2>Termos de uso e privacidade do RoomMatch</h2>
 
                     <h3>1. O serviço</h3>
-                    <p>O RoomMatch é uma plataforma para encontrar um anúncio de moradia compartilhada e conversar com quem publicou. O Morador busca, compara e entra em contato. O locador publica o anúncio do imóvel.</p>
-                    <p>A plataforma mostra anúncios, o match, favoritos e chat. Ela não é imobiliária, não cobra aluguel, não recebe caução e não assina o contrato de locação. Combinar a visita ou fechar o aluguel é um acordo entre as pessoas, fora do RoomMatch.</p>
+                    <p>O RoomMatch é uma plataforma que aproxima pessoas que procuram moradia compartilhada na Região Metropolitana de Campinas de quem tem vagas para anunciar. O morador pesquisa e compara anúncios e conversa com quem anunciou; o locador publica e gerencia os próprios anúncios.</p>
+                    <p>O RoomMatch não atua como imobiliária: não cobra aluguel, não recebe caução e não participa do contrato de locação. Visitas, negociações e contratos são combinados diretamente entre os usuários, fora da plataforma.</p>
 
-                    <h3>2. Quem pode criar conta</h3>
-                    <p>A conta é para quem tem 18 anos ou mais. Cada pessoa informa dados verdadeiros e guarda a própria senha. Uma conta pode ser de Morador, de locador, ou dos dois.</p>
+                    <h3>2. Cadastro</h3>
+                    <p>O cadastro é permitido apenas a pessoas com 18 anos ou mais. Cada usuário deve informar dados verdadeiros e é responsável por manter a própria senha em sigilo. A conta pode ser do tipo morador ou locador.</p>
 
-                    <h3>3. Anúncio</h3>
-                    <p>Quem publica responde pelo que coloca no anúncio: fotos, descrição, vagas, endereço e valores. O total mensal é a soma de aluguel, condomínio, imposto predial e contas. O tempo de deslocamento é uma estimativa até o destino informado, como a faculdade ou o trabalho. A afinidade compara hábitos de convivência, total mensal e deslocamento. Esse percentual orienta a busca e não garante compatibilidade, segurança nem que o imóvel esteja disponível.</p>
-                    <p>Favoritar um anúncio só organiza a sua lista. Combinar uma visita pelo chat não reserva o quarto e não cria contrato.</p>
+                    <h3>3. Anúncios e afinidade</h3>
+                    <p>O locador é responsável pelas informações que publica no anúncio, como fotos, descrição, número de vagas, endereço e valores.</p>
+                    <p>O custo mensal exibido é a soma do aluguel, do condomínio, do IPTU e da estimativa de contas. O tempo de deslocamento é uma estimativa até os destinos cadastrados pelo usuário, como a faculdade ou o trabalho.</p>
+                    <p>O percentual de afinidade compara os hábitos de convivência do morador com os do anúncio. Ele serve apenas como orientação e não garante a boa convivência, a segurança do imóvel nem a disponibilidade da vaga.</p>
+                    <p>Favoritar um anúncio apenas o salva na sua lista. Conversar pelo chat não reserva a vaga nem gera contrato.</p>
 
-                    <h3>4. Dados que pedimos</h3>
-                    <p>Para a conta: nome, e-mail, senha, telefone, data de nascimento, foto, cidade, bio e gênero, quando você informar. Para o Morador: orçamento, tags e preferências de moradia. Para o locador: CPF ou CNPJ e os dados do anúncio, inclusive endereço. No uso: favoritos, mensagens e pedidos de visita.</p>
-                    <p>A senha fica armazenada apenas como hash. Ela não é exibida e a equipe não consegue lê-la.</p>
+                    <h3>4. Dados coletados</h3>
+                    <p><strong>Dados da conta:</strong> nome, e-mail, senha, telefone, data de nascimento, gênero, cidade, ocupação e foto de perfil. Quando informados, também a situação de emprego, a faculdade e o texto de apresentação.</p>
+                    <p><strong>Dados do morador:</strong> orçamento, preferências de convivência e destinos frequentes.</p>
+                    <p><strong>Dados do locador:</strong> CPF ou CNPJ e as informações dos anúncios, incluindo o endereço do imóvel.</p>
+                    <p><strong>Dados de uso:</strong> anúncios favoritados e mensagens trocadas no chat.</p>
+                    <p>A senha é armazenada somente de forma criptografada. Ela não é exibida em nenhum momento, e nem mesmo a equipe do RoomMatch tem acesso a ela.</p>
 
-                    <h3>5. Para que usamos</h3>
-                    <p>Usamos esses dados para criar a conta, mostrar o anúncio, calcular o match, liberar favoritos e chat, e manter a segurança da plataforma. A base é o seu consentimento, pedido neste aceite, e a execução do serviço que você pediu ao se cadastrar (Lei 13.709/2018, art. 7º, I e V).</p>
-                    <p>O que você publica pode aparecer para outras pessoas usuárias: nome, foto, bio, tags, anúncio e as mensagens daquela conversa. Antes do login, parte do anúncio pode ficar oculta. Não vendemos dados pessoais.</p>
+                    <h3>5. Finalidade e base legal</h3>
+                    <p>Os dados são usados para criar e manter a conta, exibir anúncios, calcular a afinidade, permitir o uso dos favoritos e do chat e garantir a segurança da plataforma. O tratamento tem como base o consentimento dado neste aceite e a execução do serviço solicitado no cadastro, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, art. 7º, incisos I e V).</p>
+                    <p>Algumas informações ficam visíveis para outros usuários: nome, foto, texto de apresentação, preferências de convivência e anúncios publicados. As mensagens de uma conversa são vistas somente pelas pessoas que participam dela. Quem não fez login vê apenas parte das informações dos anúncios. O RoomMatch não vende dados pessoais.</p>
 
-                    <h3>6. Seus direitos</h3>
-                    <p>Enquanto a conta existir, você pode pedir confirmação, acesso e correção dos seus dados. Em Segurança, Excluir minha conta apaga os dados da conta. Essa exclusão é permanente. Você pode retirar este consentimento pelo mesmo caminho. Sem a conta, o mural, o chat e a publicação deixam de funcionar.</p>
+                    <h3>6. Direitos do titular</h3>
+                    <p>Enquanto a conta estiver ativa, você pode solicitar a confirmação, o acesso e a correção dos seus dados. Também pode pedir a exclusão da conta e dos dados pessoais, o que equivale a retirar este consentimento. A exclusão é definitiva e, sem a conta, não é possível usar o mural, o chat nem publicar anúncios. Os pedidos podem ser feitos pela página de <a href="contato.html" target="_blank" rel="noopener">Contato</a>.</p>
 
-                    <h3>7. Conduta</h3>
-                    <p>É vedado publicar dado falso, conteúdo ofensivo, dado de outra pessoa sem autorização, ou usar o chat para golpe. Fotos, anúncios e mensagens que descumprirem estes termos podem ser removidos, e a conta pode ser encerrada.</p>
+                    <h3>7. Regras de conduta</h3>
+                    <p>É proibido publicar informações falsas ou conteúdo ofensivo, divulgar dados de outras pessoas sem autorização e usar o chat para golpes ou fraudes. Fotos, anúncios e mensagens que violem estes termos podem ser removidos, e a conta responsável pode ser suspensa ou encerrada.</p>
 
                     <h3>8. Aceite</h3>
-                    <p>Ao marcar “Li e aceito os termos de uso e política de privacidade” e finalizar o cadastro, você confirma que leu este texto e autoriza o tratamento descrito acima.</p>
+                    <p>Ao marcar a opção “Li e aceito os termos de uso e política de privacidade” e concluir o cadastro, você declara que leu estes termos e autoriza o tratamento de dados descrito acima.</p>
                 </div>
 
                 <label class="aceite">
@@ -384,15 +389,15 @@
     <script src="../js/papel-ui.js?v=20261123"></script>
     <script src="../js/chrome.js?v=20261124"></script>
     <script src="../js/senha-ui.js?v=20261124ca"></script>
-    <script src="../js/telefone-ui.js?v=20261124"></script>
-    <script src="../js/email-ui.js?v=20261124"></script>
-    <script src="../js/face-check.js?v=20261124cd"></script>
+    <script src="../js/telefone-ui.js?v=20261130tx"></script>
+    <script src="../js/email-ui.js?v=20261130tx"></script>
+    <script src="../js/face-check.js?v=20261130tx"></script>
     <script src="../js/loading-ui.js?v=20261124af"></script>
     <script src="../js/page-motion.js?v=20261124ff"></script>
     <script src="../js/tip.js?v=20261123"></script>
     <script src="../js/classificacoes-br.js?v=20261124ee"></script>
     <script src="../js/universidades-sp.js?v=20261124cb"></script>
     <script src="../js/cidades-rmc.js?v=20261124cb"></script>
-    <script src="../js/cadastro.js?v=20261124gi"></script>
+    <script src="../js/cadastro.js?v=20261130tx"></script>
 </body>
 </html>

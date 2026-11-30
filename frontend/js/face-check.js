@@ -140,7 +140,7 @@
         if (aspecto < ASPECTO_MIN || aspecto > ASPECTO_MAX) {
             return erroFoto(
                 'ENQUADRAMENTO',
-                'Enquadramento estranho. Prefira foto de frente (selfie ou retrato).'
+                'Enquadramento inadequado. Prefira uma foto de frente, como uma selfie ou um retrato.'
             );
         }
 
@@ -282,7 +282,7 @@
         if (rival) {
             throw erroFoto(
                 'VARIOS_ROSTOS',
-                'Parece foto com mais de uma pessoa em destaque. Envie só a sua.'
+                'A foto parece ter mais de uma pessoa em destaque. Envie uma foto só sua.'
             );
         }
 
@@ -349,7 +349,7 @@
         await exigirRosto(dataUrlBruto);
         const comprimida = comprimirParaEnvio(img);
         if (!comprimida || comprimida.length > 2_950_000) {
-            throw new Error('Foto ainda grande demais após compactar. Tente outra imagem ou recorte mais perto do rosto.');
+            throw new Error('A foto continua grande demais mesmo após a compactação. Tente outra imagem ou recorte mais perto do rosto.');
         }
         return comprimida;
     }
@@ -377,7 +377,7 @@
     }
 
     const DICA =
-        'Selfie ou retrato seu (uma pessoa). Luz razoável basta — não precisa ser foto profissional.';
+        'Envie uma foto em que apareça só você, com boa iluminação. Não precisa ser uma foto profissional.';
 
     /**
      * Liga um <input type=file data-face-perfil> com verificação (convenções comuns).

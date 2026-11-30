@@ -563,12 +563,12 @@ function atualizarContadorTags() {
     if (dicaTagsEl) {
         if (locador) {
             dicaTagsEl.innerHTML = n >= 3
-                ? 'A afinidade do morador usa só as tags <strong>marcadas</strong> dele ÷ as que batem com as suas aqui. Desmarcado = neutro. Bom perfil para match.'
-                : 'Só o que você marcar no anúncio/perfil entra na afinidade do morador (desmarcado = neutro). Recomendamos <strong>3 ou mais</strong> para aparecer compatível com mais gente.';
+                ? 'A afinidade do morador considera apenas as tags que ele <strong>marcou</strong> e quantas delas coincidem com as suas. Itens não marcados não interferem. Seu perfil está bem preenchido.'
+                : 'Só o que você marcar no anúncio ou no perfil entra na afinidade do morador; itens não marcados não interferem. Recomendamos marcar <strong>3 ou mais</strong> para aparecer como compatível para mais pessoas.';
         } else {
             dicaTagsEl.innerHTML = n >= 3
-                ? 'Só tags <strong>marcadas</strong> entram: se todas as suas batem com o anúncio, é 100% — tags a mais no anúncio não baixam. Não marcar = neutro; rejeição de verdade vai em <strong>Meus limites</strong>.'
-                : 'Só tags <strong>marcadas</strong> entram (ex.: 1 sua no anúncio = 100%; 1 de 2 = 50%). Não marcar = neutro; se não aceitar algo, use <strong>Meus limites</strong>. Recomendamos <strong>3 ou mais</strong>.';
+                ? 'Só as tags <strong>marcadas</strong> entram no cálculo: se todas as suas coincidirem com o anúncio, a afinidade é de 100%, e tags extras do anúncio não a reduzem. Itens não marcados não interferem; o que você não aceita deve ser marcado em <strong>Meus limites</strong>.'
+                : 'Só as tags <strong>marcadas</strong> entram no cálculo (por exemplo: 1 de 1 presente no anúncio = 100%; 1 de 2 = 50%). Itens não marcados não interferem; o que você não aceita deve ser marcado em <strong>Meus limites</strong>. Recomendamos marcar <strong>3 ou mais</strong>.';
         }
     }
 }

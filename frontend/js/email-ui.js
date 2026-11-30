@@ -42,7 +42,7 @@
         statusEl.classList.remove('info', 'ok', 'erro');
         if (vazio) {
             statusEl.classList.add('info');
-            statusEl.textContent = 'Use um e-mail real — será seu login.';
+            statusEl.textContent = 'Informe um e-mail válido. Ele será o seu login.';
             return;
         }
         statusEl.classList.add(resultado.ok ? 'ok' : 'erro');
