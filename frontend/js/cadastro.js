@@ -397,12 +397,12 @@ function atualizarTags() {
     if (dicaMinimo) {
         if (ehCadastroLocador) {
             dicaMinimo.innerHTML = marcadas >= 3
-                ? 'Bom perfil: hábitos da casa e regras claros para a afinidade.'
-                : 'Marque o que a casa oferece e as regras que valem — <strong>3 ou mais</strong> deixam o perfil mais justo.';
+                ? 'Perfil bem preenchido: os hábitos e as regras da casa estão claros para o cálculo da afinidade.'
+                : 'Marque o que a casa oferece e as regras que valem nela. Com <strong>3 ou mais</strong> itens, o cálculo da afinidade fica mais preciso.';
         } else {
             dicaMinimo.innerHTML = marcadas >= 3
-                ? 'Hábitos em <strong>O que combina</strong> sobem o % quando o anúncio também os tem; <strong>Meus limites</strong> só caem com conflito. Tags extras no anúncio não baixam; conflito duro limita a 35%.'
-                : 'Só o marcado entra na conta (desmarcado é neutro). Limites: silêncio no anúncio é ok; conflito limita a 35%. Um perfil com <strong>3 ou mais</strong> hábitos fica mais justo.';
+                ? 'Os hábitos marcados em <strong>O que combina</strong> aumentam a afinidade quando o anúncio também os tem; os itens de <strong>Meus limites</strong> só a reduzem em caso de conflito. Tags extras do anúncio não a reduzem, e um conflito grave a limita a 35%.'
+                : 'Só os itens marcados entram no cálculo; os demais não interferem. Nos limites, um anúncio que não menciona o item não é penalizado, e um conflito limita a afinidade a 35%. Com <strong>3 ou mais</strong> hábitos, o cálculo fica mais preciso.';
         }
     }
     tags.forEach((tag) => {

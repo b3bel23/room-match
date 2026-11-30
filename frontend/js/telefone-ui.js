@@ -65,7 +65,7 @@
         if (n.length < 10) {
             return {
                 ok: false,
-                mensagem: 'Telefone incompleto. Use DDD + número (10 ou 11 dígitos).'
+                mensagem: 'Telefone incompleto. Informe o DDD e o número (10 ou 11 dígitos).'
             };
         }
         if (n.length > 11) {
@@ -113,7 +113,7 @@
         statusEl.classList.remove('info', 'ok', 'erro');
         if (vazio) {
             statusEl.classList.add('info');
-            statusEl.textContent = 'Use DDD brasileiro + número real (celular preferencial).';
+            statusEl.textContent = 'Informe o DDD e o número, de preferência de celular.';
             return;
         }
         statusEl.classList.add(resultado.ok ? 'ok' : 'erro');

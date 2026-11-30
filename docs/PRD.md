@@ -1078,3 +1078,28 @@ em vez de tela “travada”.
 **Telas:** todas as páginas HTML com `loading-ui.js` + `page-motion.js`; fluxos async em
 `home`, `detalhe`, `favoritos`, `meus-imoveis`, `mensagens`, `login`, `cadastro`, `perfil`,
 `preferencias`, `publicar-imovel`, `editar-anuncio`, `seguranca`, mapa de rota.
+
+### Textos formais: termos de uso e dicas dos campos
+
+**Status:** concluída (só front; sem mudança de layout).
+
+**O que faz:** reescreve em linguagem formal e clara os termos de uso e política de
+privacidade e as dicas e mensagens dos campos de Cadastro, Perfil e Preferências.
+
+**Regras e decisões**
+- Termos em 8 seções (serviço, cadastro, anúncios e afinidade, dados coletados, finalidade e
+  base legal, direitos do titular, conduta, aceite). A página `termos.html` passa a ter o mesmo
+  texto completo do aceite do cadastro, mais a seção "9. Contato".
+- **Divergências corrigidas no texto:** os termos citavam "pedidos de visita" (função removida)
+  e o botão "Excluir minha conta" em Segurança, que não existe no site. Agora a exclusão da conta
+  e dos dados é pedida pela página de Contato.
+- "Bio" virou "Sobre você" (rótulo) e "texto de apresentação" (termos). O rótulo "CPF" do
+  cadastro virou "CPF ou CNPJ".
+- "Morador" e "locador" ficam em minúsculas no meio das frases. Saem gírias e abreviações
+  ("basta", "topa", "desmarcado = neutro", "Outra em SP").
+- Mensagens dinâmicas também foram ajustadas: verificação da foto (`face-check.js`), e-mail,
+  telefone e dicas das tags (`cadastro.js`, `preferencias.js`, `detalhe.js`).
+
+**Telas:** `cadastro.html`, `perfil.html`, `preferencias.html`, `termos.html`, `detalhe.html`.
+
+**Pendências:** não há botão para o próprio usuário excluir a conta (`DELETE /me` existe na API).

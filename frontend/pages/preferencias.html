@@ -32,7 +32,7 @@
                     Preferências
                     <span class="tip">
                         <button type="button" class="tip-btn" aria-label="Sobre preferências">?</button>
-                        <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Mesmos campos da etapa 2 do cadastro: orçamento, limiar de afinidade e hábitos de convivência, para Morador e Locador.</span>
+                        <span class="tip-panel" role="tooltip" hidden aria-hidden="true">São os mesmos campos da etapa 2 do cadastro: orçamento, limiar de afinidade e hábitos de convivência, para moradores e locadores.</span>
                     </span>
                 </h2>
                 <form id="pref-form" class="config-form">
@@ -42,7 +42,7 @@
                                 Orçamento máximo mensal
                                 <span class="tip">
                                     <button type="button" class="tip-btn" aria-label="Ajuda sobre orçamento">?</button>
-                                    <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Total mensal que você topa (aluguel + condomínio + imposto + contas). O chat só libera se o anúncio couber neste valor.</span>
+                                    <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Valor mensal total que você está disposto a pagar (aluguel, condomínio, IPTU e contas). O chat só é liberado para anúncios dentro desse valor.</span>
                                 </span>
                             </span>
                             <strong id="pref-orcamento-texto">R$ 1.200</strong>
@@ -74,7 +74,7 @@
                                 Compatibilidade mínima
                                 <span class="tip">
                                     <button type="button" class="tip-btn" aria-label="Ajuda sobre compatibilidade">?</button>
-                                    <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Percentual mínimo para liberar o chat. A afinidade é a média do que você marcou: hábitos cobertos pelo anúncio e limites sem conflito; conflito duro limita a 35%.</span>
+                                    <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Percentual mínimo de afinidade para liberar o chat. A afinidade é a média dos itens que você marcou: hábitos atendidos pelo anúncio e limites sem conflito. Quando há um conflito grave, a afinidade fica limitada a 35%.</span>
                                 </span>
                             </span>
                             <strong id="pref-limiar-texto">70%</strong>
@@ -123,7 +123,7 @@
                             Meus destinos
                             <span class="tip">
                                 <button type="button" class="tip-btn" aria-label="Ajuda sobre destinos">?</button>
-                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Até 3 lugares de interesse; no mural e no anúncio você vê o tempo até cada um.</span>
+                                <span class="tip-panel" role="tooltip" hidden aria-hidden="true">Cadastre até 3 lugares frequentes. O mural e os anúncios mostram o tempo de deslocamento até cada um.</span>
                             </span>
                         </p>
                         <p class="pref-destino-ajuda">Até 3 lugares; o marcado como <strong>Principal</strong> aparece no mural.</p>
@@ -174,7 +174,7 @@
                                 O que combina comigo
                                 <span class="tip">
                                     <button type="button" class="tip-btn" aria-label="Ajuda sobre hábitos desejados">?</button>
-                                    <span id="pref-adesao-tip" class="tip-panel" role="tooltip" hidden aria-hidden="true">Hábitos que você busca: só o marcado entra na afinidade; desmarcado é neutro. Opções opostas se desmarcam sozinhas.</span>
+                                    <span id="pref-adesao-tip" class="tip-panel" role="tooltip" hidden aria-hidden="true">Marque os hábitos que você procura em uma moradia. Só os itens marcados entram no cálculo da afinidade. Ao marcar uma opção, a opção oposta é desmarcada automaticamente.</span>
                                 </span>
                             </p>
                             <div id="pref-tags-adesao" class="config-tags"></div>
@@ -184,7 +184,7 @@
                                 Meus limites
                                 <span class="tip">
                                     <button type="button" class="tip-btn" aria-label="Ajuda sobre limites">?</button>
-                                    <span id="pref-restricao-tip" class="tip-panel" role="tooltip" hidden aria-hidden="true">O que você não aceita: deixar em branco é neutro; se for inaceitável, marque aqui. Conflitos com o que você busca se resolvem sozinhos.</span>
+                                    <span id="pref-restricao-tip" class="tip-panel" role="tooltip" hidden aria-hidden="true">Marque o que você não aceita em uma moradia. Itens em branco não interferem na afinidade. Se um item entrar em conflito com os hábitos que você procura, o ajuste é feito automaticamente.</span>
                                 </span>
                             </p>
                             <div id="pref-tags-restricao" class="config-tags"></div>
@@ -221,6 +221,6 @@
     <script src="../js/loading-ui.js?v=20261124af"></script>
     <script src="../js/page-motion.js?v=20261124ae"></script>
     <script src="../js/tip.js?v=20261123"></script>
-    <script src="../js/preferencias.js?v=20261124bv"></script>
+    <script src="../js/preferencias.js?v=20261130tx"></script>
 </body>
 </html>
